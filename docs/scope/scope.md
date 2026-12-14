@@ -12,7 +12,7 @@ _These are recommendations to keep the build orderly, not requirements._
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | 1 | CTF workflow orchestrator skill | Slice 1 | done |
-| 2 | MCP setup guide (two workflows) | Deferred | planned |
+| 2 | MCP setup guide: CTF-Solver + ctf-agent on Kali | Slice 2 | done |
 
 ## Slice 1: Orchestrator skill
 
@@ -24,9 +24,15 @@ One skill (`ctf-workflow`) that: frames the controlled, authorized competition c
    - [x] Write `ctf-workflow/SKILL.md` with the six sections (authorized context, intake, installed skills map, solve loop, never list, writeup hand off)
 Spec 0001 · code in `.claude/skills/ctf-workflow/`
 
-## Deferred
-Out of scope for this pass, kept so the plan stays honest.
-- **MCP setup guide (two workflows)**: a markdown guide for setting up two different MCP server workflows for CTF work · needs a decision (picked up after the skill ships)
+## Slice 2: MCP setup guide
+
+### 2. MCP setup guide: CTF-Solver + ctf-agent on Kali
+A markdown guide for Kali Linux: set up `foxibu/CTF-Solver` as the real MCP server (no API key needed, exposes 55+ Kali tools to whichever client is signed in), connect it to Claude Code and to Antigravity, bind it to localhost with an SSH tunnel for remote access, and document `verialabs/ctf-agent` as a separate standalone appendix (needs its own real Anthropic/OpenAI/Google API key, not an MCP server, targets CTFd competitions only). States the recommended two-workflow split: CTF-Solver for guided, tool-assisted solving inside your existing Claude Code / Antigravity session; ctf-agent for unattended multi-model racing against a CTFd event when you have API budget.
+**Done when:** the guide gets CTF-Solver running on Kali and registered in both Claude Code and Antigravity with no API key, states the localhost-only / SSH-tunnel binding, and documents ctf-agent's separate setup and real API key requirement without suggesting any subscription-credential workaround.
+- [x] Design it (spec): `/architect MCP setup guide`
+- [x] Build it: `/develop MCP setup guide`
+   - [x] Write the guide: Kali install for CTF-Solver, Claude Code registration, Antigravity registration, security binding, ctf-agent appendix
+Spec 0002
 
 ## Legend
 
